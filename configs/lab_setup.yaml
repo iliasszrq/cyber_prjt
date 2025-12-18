@@ -1,0 +1,126 @@
+# Malware Analysis Lab Configuration
+# Part of the Malware Static & Dynamic Analysis Sandbox Project
+
+lab_environment:
+  name: "Malware Analysis Sandbox"
+  version: "1.0.0"
+
+virtualization:
+  recommended_hypervisor:
+    - VirtualBox
+    - VMware Workstation
+    - Hyper-V
+
+  vm_specifications:
+    analysis_vm:
+      os: "Windows 10/11 or Linux"
+      ram: "4GB minimum, 8GB recommended"
+      disk: "60GB"
+      network: "Isolated/Host-only"
+      snapshots: true
+
+    network_simulator:
+      os: "Linux (REMnux recommended)"
+      ram: "2GB"
+      services:
+        - INetSim
+        - FakeDNS
+        - HTTP/HTTPS server
+
+network_configuration:
+  isolation:
+    internet_access: false
+    host_only_network: true
+    subnet: "192.168.56.0/24"
+
+  services:
+    dns_server: "192.168.56.1"
+    http_server: "192.168.56.1:80"
+    https_server: "192.168.56.1:443"
+
+analysis_tools:
+  static:
+    - name: "PeStudio"
+      platform: "Windows"
+      purpose: "PE file analysis"
+
+    - name: "Ghidra"
+      platform: "Cross-platform"
+      purpose: "Disassembly and decompilation"
+
+    - name: "strings"
+      platform: "Cross-platform"
+      purpose: "String extraction"
+
+    - name: "ExifTool"
+      platform: "Cross-platform"
+      purpose: "Metadata extraction"
+
+    - name: "YARA"
+      platform: "Cross-platform"
+      purpose: "Pattern matching"
+
+  dynamic:
+    - name: "Process Monitor"
+      platform: "Windows"
+      purpose: "File/Registry/Process monitoring"
+
+    - name: "Process Explorer"
+      platform: "Windows"
+      purpose: "Process analysis"
+
+    - name: "Wireshark"
+      platform: "Cross-platform"
+      purpose: "Network capture"
+
+    - name: "Sysmon"
+      platform: "Windows"
+      purpose: "System monitoring"
+
+    - name: "API Monitor"
+      platform: "Windows"
+      purpose: "API call tracing"
+
+sample_sources:
+  allowed:
+    - "EICAR test file"
+    - "Academic malware repositories (with permission)"
+    - "VirusTotal (for hash lookups only)"
+    - "MalwareBazaar (for research)"
+
+  prohibited:
+    - "Unknown sources"
+    - "Live malware without proper authorization"
+    - "Production system samples"
+
+safety_procedures:
+  before_analysis:
+    - "Create VM snapshot"
+    - "Verify network isolation"
+    - "Document sample source"
+    - "Calculate and record hashes"
+
+  during_analysis:
+    - "Monitor for escape attempts"
+    - "Log all activities"
+    - "Limit execution time"
+
+  after_analysis:
+    - "Revert to clean snapshot"
+    - "Export and secure logs"
+    - "Document findings"
+    - "Sanitize any transferred files"
+
+reporting:
+  required_elements:
+    - "Sample identification (hashes, names)"
+    - "Static analysis findings"
+    - "Dynamic behavior observations"
+    - "IOCs extracted"
+    - "Risk assessment"
+    - "Recommendations"
+
+  formats:
+    - "PDF report"
+    - "JSON IOC export"
+    - "STIX/MISP for sharing"

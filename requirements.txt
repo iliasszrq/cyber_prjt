@@ -1,0 +1,22 @@
+# Malware Static & Dynamic Analysis Sandbox Project
+# Python Dependencies
+
+# No external dependencies required for core functionality
+# The project uses only Python standard library modules:
+# - hashlib (hashing)
+# - os, sys (system operations)
+# - json (data serialization)
+# - re (regular expressions)
+# - datetime (timestamps)
+# - threading (monitoring)
+# - subprocess (process execution)
+# - collections (data structures)
+# - math (entropy calculation)
+# - struct (binary parsing)
+# - csv (data export)
+
+# Optional dependencies for enhanced functionality:
+# yara-python>=4.0.0    # Native YARA support
+# pefile>=2023.0.0      # Enhanced PE analysis
+# capstone>=5.0.0       # Disassembly support
+# volatility3           # Memory analysis
